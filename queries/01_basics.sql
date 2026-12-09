@@ -16,19 +16,19 @@
 -- LIMIT  : Begrenzt die Anzahl der zurückgegebenen Zeilen.
 -- ============================================================================
 
--- 1. Erste Prüfung: Wie viele Filme sind insgesamt in der Tabelle 'film' gespeichert?
-SELECT COUNT(*) AS anzahl_filme
+-- 1. SELECT & FROM: Welche Filme sind in der Tabelle 'film' gespeichert?
+SELECT * anzahl_filme
 FROM film;
 
--- 2. Alle Vor- und Nachnamen der Schauspieler aus 'actor'
+-- 2. SELECT & FROM: Alle Vor- und Nachnamen der Schauspieler aus 'actor'
 SELECT first_name, last_name
 FROM actor;
 
--- 3. Zahlungsdaten (payment_date) der Kunden aus 'payment' anzeigen
+-- 3. SELECT & FROM: Zahlungsdaten (payment_date) der Kunden aus 'payment' anzeigen
 SELECT customer_id, amount, payment_date
 FROM payment;
 
--- 4. Welche unterschiedlichen Erscheinungsjahre (release_year) gibt es in 'film'?
+-- 4. DISTINCT: Welche unterschiedlichen Erscheinungsjahre (release_year) gibt es in 'film'?
 SELECT DISTINCT release_year
 FROM film;
 
@@ -39,10 +39,56 @@ FROM film;
 -- - COUNT(DISTINCT spalte): Zählt nur eindeutige Werte ohne Duplikate.
 -- ----------------------------------------------------------------------------
 
--- 5. Wie viele Zahlungen (Zeilen) gibt es insgesamt in 'payment'? (Ergebnis: 14596)
+-- 5. COUNT: Wie viele Zahlungen (Zeilen) gibt es insgesamt in 'payment'? (Ergebnis: 14596)
 SELECT COUNT(*)
 FROM payment;
 
--- 6. Wie viele unterschiedliche Zahlungsbeträge (amount) gibt es in 'payment'? (Ergebnis: 19)
+-- 6. COUNT: Wie viele unterschiedliche Zahlungsbeträge (amount) gibt es in 'payment'? (Ergebnis: 19)
 SELECT COUNT(DISTINCT amount)
 FROM payment;
+
+-- ============================================================================
+-- WHERE-KLAUSEL & BEDINGUNGEN (Kurzübersicht)
+-- ============================================================================
+-- Eine Bedingung (condition) ist ein logischer Ausdruck, der für jede Zeile
+-- wahr (true) oder falsch (false) ergibt. WHERE wählt nur Zeilen aus, bei
+-- denen die Bedingung wahr ist.
+--
+-- Vergleichsoperatoren:
+--   =          : Gleich
+--   <> / !=    : Ungleich
+--   >          : Größer als
+--   <          : Kleiner als
+--   >=         : Größer oder gleich
+--   <=         : Kleiner oder gleich
+--
+-- Weitere Operatoren:
+--   BETWEEN    : Innerhalb eines Wertebereichs (inklusive Grenzen)
+--   LIKE       : Mustervergleich mit Wildcards (% und _)
+--   IN         : Passt auf einen beliebigen Wert aus einer Liste
+--   IS NULL    : Prüft auf NULL-Werte
+--
+-- Logische Verknüpfungen:
+--   AND        : Alle verknüpften Bedingungen müssen wahr sein
+--   OR         : Mindestens eine Bedingung muss wahr sein
+--   NOT        : Kehrt eine Bedingung um
+-- ============================================================================
+
+-- 7. Kunden mit Vornamen 'Mary' aus 'customer' filtern
+SELECT *
+FROM customer
+WHERE first_name = 'Mary';
+
+-- 8. Filme mit rental_rate > 4, replacement_cost >= 19.99 UND rating = 'R'
+SELECT *
+FROM film
+WHERE rental_rate > 4
+  AND replacement_cost >= 19.99
+  AND rating = 'R';
+
+-- 9. Filme mit rating 'R' ODER 'PG-13'
+SELECT *
+FROM film
+WHERE rating = 'R'
+   OR rating = 'PG-13';
+
