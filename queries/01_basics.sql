@@ -4,14 +4,14 @@
 -- SELECT : Legt fest, welche Spalten aus einer Tabelle ausgegeben werden sollen
 --          (* bedeutet: alle Spalten; mit AS lässt sich ein Alias vergeben).
 -- FROM   : Gibt die Tabelle an, aus der die Daten gelesen werden.
+-- AND    : Verknüpft Bedingungen so, dass ALLE gleichzeitig wahr sein müssen.
+-- OR     : Verknüpft Bedingungen so, dass MINDESTENS EINE wahr sein muss.
 -- DISTINCT: Entfernt doppelte Zeilen bzw. Kombinationen aus dem Ergebnis
 --           (gibt jede eindeutige Ausprägung/Kombination nur einmal aus).
 -- COUNT   : Aggregatfunktion, die die Anzahl der Zeilen zählt, die zu einer
 --           Tabelle, einem Ergebnis oder einer Bedingung passen, und einen
 --           einzelnen Zählwert zurückgibt.
 -- WHERE  : Filtert Zeilen anhand einer oder mehrerer Bedingungen.
--- AND    : Verknüpft Bedingungen so, dass ALLE gleichzeitig wahr sein müssen.
--- OR     : Verknüpft Bedingungen so, dass MINDESTENS EINE wahr sein muss.
 -- ORDER BY: Sortiert das Ergebnis (ASC = aufsteigend, DESC = absteigend).
 -- LIMIT  : Begrenzt die Anzahl der zurückgegebenen Zeilen.
 -- BETWEEN : Prüft, ob ein Wert innerhalb eines Bereichs liegt (inklusive Grenzen).
