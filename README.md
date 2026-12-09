@@ -14,4 +14,3 @@ Notizen, Setup-Schritte und SQL-Abfragen zu meinem PostgreSQL-Tutorial mit der B
 - Port-Konflikt auf `5432` umgangen, indem PostgreSQL 18.7 auf Port `5434` installiert und in pgAdmin 4 unter **Connection** entsprechend hinterlegt wurde.
 - `dvdrental` als eigene Datenbank angelegt und per **Restore...** (`Custom or tar`) eingespielt.
 
-## Tutorial-Notizen & SQL-Abfragen
