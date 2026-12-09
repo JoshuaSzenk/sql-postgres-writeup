@@ -14,6 +14,7 @@
 -- OR     : Verknüpft Bedingungen so, dass MINDESTENS EINE wahr sein muss.
 -- ORDER BY: Sortiert das Ergebnis (ASC = aufsteigend, DESC = absteigend).
 -- LIMIT  : Begrenzt die Anzahl der zurückgegebenen Zeilen.
+-- BETWEEN : Prüft, ob ein Wert innerhalb eines Bereichs liegt (inklusive Grenzen).
 -- ============================================================================
 
 -- 1. SELECT & FROM: Welche Filme sind in der Tabelle 'film' gespeichert?
@@ -92,3 +93,48 @@ FROM film
 WHERE rating = 'R'
    OR rating = 'PG-13';
 
+-- ============================================================================
+-- ORDER BY: ERGEBNISSE SORTIEREN (Kurzübersicht)
+-- ============================================================================
+-- ORDER BY spalte [ASC|DESC] : Sortiert das Ergebnis nach einer oder mehreren
+--                              Spalten (ASC = aufsteigend [Standard],
+--                              DESC = absteigend).
+-- Mehrere Spalten          : Bei gleichen Werten in der ersten Spalte wird
+--                              nach der nächsten angegebenen Spalte sortiert.
+-- ============================================================================
+
+-- 10. Kunden nach Filiale (store_id) aufsteigend und innerhalb der Filiale
+--     nach Vorname (first_name) absteigend sortiert ausgeben
+SELECT store_id, first_name, last_name
+FROM customer
+ORDER BY store_id ASC, first_name DESC;
+
+-- ============================================================================
+-- LIMIT: ERGEBNISZEILEN BEGRENZEN (Kurzübersicht)
+-- ============================================================================
+-- LIMIT n : Gibt maximal n Zeilen aus (steht meist am Ende nach WHERE /
+--           ORDER BY). Sinnvoll in Kombination mit ORDER BY für Top- oder
+--           erste/letzte Einträge sowie zur schnellen Datenvorschau.
+-- ============================================================================
+
+-- 11. Die ersten 10 Zahlungen mit Betrag ungleich 0 (amount != 0),
+--     sortiert nach Zahlungsdatum (payment_date)
+SELECT *
+FROM payment
+WHERE amount != 0
+ORDER BY payment_date
+LIMIT 10;
+
+-- ============================================================================
+-- BETWEEN: WERTEBEREICHE PRÜFEN (Kurzübersicht)
+-- ============================================================================
+-- spalte BETWEEN wert1 AND wert2 : Entspricht (spalte >= wert1 AND spalte <= wert2)
+--                                  – beide Grenzen sind eingeschlossen.
+-- Hinweis bei Zeitstempeln (TIMESTAMP): Ein Datum ohne Uhrzeit wie '2007-02-15'
+--                                  steht für 00:00:00 dieses Tages.
+-- ============================================================================
+
+-- 12. Alle Zahlungen mit payment_date zwischen '2007-02-01' und '2007-02-15'
+SELECT *
+FROM payment
+WHERE payment_date BETWEEN '2007-02-01' AND '2007-02-15';
