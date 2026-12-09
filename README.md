@@ -15,8 +15,3 @@ Notizen, Setup-Schritte und SQL-Abfragen zu meinem PostgreSQL-Tutorial mit der B
 - `dvdrental` als eigene Datenbank angelegt und per **Restore...** (`Custom or tar`) eingespielt.
 
 ## Tutorial-Notizen & SQL-Abfragen
-
-### Erste Prüfung
-
-```sql
-SELECT COUNT(*) FROM film;
